@@ -3,7 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Motion Designer & Video Editor</title>
+<title>Jose Esperandio · Motion design y edición de video</title>
+<meta name="description" content="Edición de video y motion graphics para marcas y creadores.">
+<meta property="og:title" content="Jose Esperandio · Motion design y edición de video">
+<meta property="og:description" content="Edición de video y motion graphics para marcas y creadores.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://joseggutiez.github.io/Portfolio/">
+<meta property="og:image" content="https://joseggutiez.github.io/Portfolio/portada.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23CFFF52'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='32' text-anchor='middle' fill='%23101012'%3EJ%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -420,10 +427,10 @@
     background:rgba(10,10,11,.92);
     display:flex; align-items:center; justify-content:center;
     padding:24px;
-    opacity:0; pointer-events:none;
+    opacity:0; pointer-events:none; visibility:hidden;
     transition:opacity .25s ease;
   }
-  .lightbox.is-open{ opacity:1; pointer-events:auto; }
+  .lightbox.is-open{ opacity:1; pointer-events:auto; visibility:visible; }
   .lightbox-box{
     position:relative;
     width:min(92vw, 420px);
@@ -1207,65 +1214,61 @@
     .floating-testimonial-d{ right:12px; bottom:-4%; }
   }
 
-  /* ============================================================
-     PRESUPUESTO — oculto salvo que se acceda con #presupuesto
-     ============================================================ */
-  #presupuesto{ display:none; }
-  #presupuesto:target{ display:block; }
-
-  .budget-section{ background:var(--bg); padding:100px 0 90px; }
-  .budget-wrap{ max-width:900px; }
-  .budget-title{ font-family:var(--font-display); font-weight:600; font-size:clamp(30px,4.5vw,44px); letter-spacing:-0.02em; line-height:1.05; margin-bottom:16px; }
-  .budget-lead{ color:var(--ink-soft); font-size:16px; max-width:56ch; line-height:1.6; margin-bottom:48px; }
-  .budget-subtitle{ font-family:var(--font-display); font-weight:600; font-size:21px; margin-bottom:6px; }
-  .budget-lead-sm{ color:var(--ink-soft); font-size:14px; margin-bottom:22px; }
-
-  .client-badge{ display:flex; align-items:center; gap:14px; margin-bottom:22px; }
-  .client-badge img{ width:52px; height:52px; border-radius:50%; object-fit:cover; flex-shrink:0; }
-  .cb-name{ font-family:var(--font-display); font-weight:600; font-size:15px; }
-  .cb-role{ color:var(--ink-soft); font-size:12.5px; margin-top:2px; }
-
-  .plans{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:36px; }
-  @media (max-width:760px){ .plans{ grid-template-columns:1fr; } }
-
-  .plans .plan{
-    background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg);
-    padding:26px 22px; display:flex; flex-direction:column; position:relative;
+  .work-meta{ opacity:1; transform:none; }
+  .work-card::after{ opacity:1; }
+  /* Filtros y "ver más" */
+  .filtros{ display:flex; flex-wrap:wrap; gap:8px; margin-top:26px; }
+  .filtros button, .ver-mas{
+    font:600 13px var(--font-body); color:rgba(255,255,255,.72); cursor:pointer;
+    background:transparent; border:1px solid rgba(255,255,255,.2); border-radius:999px;
+    padding:12px 17px; transition:background .2s ease, color .2s ease;
   }
-  .plans .plan.featured{ border-color:var(--dark); }
-  .plans .plan.dark{ background:var(--dark); color:#fff; border-color:var(--dark); }
-  .plans .plan.dark .plan-desc{ color:rgba(255,255,255,.6); }
-  .plans .plan.dark .plan-price em{ color:rgba(255,255,255,.5); }
-  .plans .plan.dark .feat{ color:rgba(255,255,255,.82); }
-  .plans .plan.dark .feat::before{ background:var(--accent); }
-  .plans .plan.dark .plan-cta{ background:var(--accent); color:var(--dark); }
+  .filtros button:hover, .ver-mas:hover{ color:#fff; border-color:rgba(255,255,255,.5); }
+  .filtros button[aria-pressed="true"]{ background:var(--accent); color:var(--dark); border-color:var(--accent); }
+  .ver-mas{ display:block; margin:32px auto 0; padding:15px 26px; color:#fff; }
+  .ver-mas[hidden]{ display:none; }
+  .work-grid{ grid-auto-flow:dense; }
+  button.work-card{ border:0; padding:0; text-align:left; font:inherit; color:#fff; display:block; }
+  a:focus-visible, button:focus-visible{ outline:3px solid var(--accent-deep); outline-offset:3px; }
+  .client-card .logo.sin-logo{ background:var(--dark); color:var(--accent); font-size:18px; }
+  .lightbox-box.horizontal{ width:min(92vw,1000px); }
+  .lightbox-box video{ max-height:76vh; }
 
-  .plans .badge{ position:absolute; top:-11px; right:22px; background:var(--accent); color:var(--dark); font-size:11px; font-weight:700; padding:5px 12px; border-radius:999px; }
-  .plans .plan-name{ font-family:var(--font-display); font-weight:600; font-size:17px; margin-bottom:4px; }
-  .plans .plan-desc{ font-size:13px; color:var(--ink-soft); margin-bottom:18px; min-height:32px; }
-  .plans .plan-price{ font-family:var(--font-display); font-weight:600; font-size:28px; margin-bottom:20px; }
-  .plans .plan-price em{ font-style:normal; font-size:13px; font-weight:500; color:var(--ink-faint); }
-  .plans .feat-list{ list-style:none; display:flex; flex-direction:column; gap:10px; margin-bottom:22px; flex:1; }
-  .plans .feat{ font-size:13.5px; color:var(--ink-soft); display:flex; gap:9px; align-items:flex-start; }
-  .plans .feat::before{ content:""; width:6px; height:6px; border-radius:50%; background:var(--accent-deep); margin-top:6px; flex-shrink:0; }
-  .plans .plan-cta{ display:block; text-align:center; padding:12px; border-radius:999px; background:var(--dark); color:#fff; font-size:13.5px; font-weight:600; }
+  /* Solo dos testimonios: uno a cada lado, y en teléfono uno debajo del otro */
+  .floating-testimonial-a{ top:24%; }
+  .floating-testimonial-b{ top:44%; }
+  @media (max-width:680px){
+    .work-meta .c, .work-card .work-meta .c{ font-size:11px; }
+    .testimonial-scene{ height:auto; display:flex; flex-direction:column; gap:14px; padding:0 16px; }
+    .testimonial-scene-glow{ display:none; }
+    .testimonial-center{ position:relative; left:auto; top:auto; transform:none; width:100%; max-width:none; height:300px; }
+    .floating-testimonial, .floating-testimonial-a, .floating-testimonial-b{
+      position:relative; inset:auto; width:100%; max-width:none; min-height:0;
+    }
+    .floating-person span{ font-size:11px; }
+  }
 
-  .budget-note{ font-size:13px; color:var(--ink-soft); border-top:1px dashed var(--line); padding-top:20px; margin-bottom:52px; line-height:1.7; }
-  .budget-note strong{ color:var(--ink); }
 
-  .examples-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
-  @media (max-width:760px){ .examples-grid{ grid-template-columns:1fr; } }
-  .example-card{ background:var(--dark); border-radius:var(--r-lg); overflow:hidden; }
-  .example-card video{ width:100%; aspect-ratio:9/16; object-fit:cover; background:#000; }
-  .ex-label{ color:rgba(255,255,255,.7); font-size:12.5px; padding:12px 16px; }
-
+  @media (max-width:820px){
+    header.nav.scrolled{ width:calc(100% - 20px); }
+    header.nav .nav-row{ width:100%; padding:7px 8px 7px 12px; gap:8px; }
+    header.nav .brand{ margin-right:auto; }
+    .nav-menu-btn{ flex:0 0 44px; width:44px; height:44px; }
+    .nav-cta{ min-height:44px; }
+  }
+  @media (max-width:420px){
+    .nav-cta span{ display:none; }
+    .work-grid{ grid-template-columns:1fr 1fr; }
+    .work-card:first-child{ grid-column:1 / -1; }
+    .work-card:nth-child(n+2){ grid-column:span 1; }
+  }
 </style>
 </head>
 <body>
 
 <header class="nav">
   <div class="container nav-row">
-    <div class="brand"><span class="mono" id="monoLetter">T</span><span id="brandName">José Esperandio</span></div>
+    <div class="brand"><span class="mono" id="monoLetter">J</span><span id="brandName">José Esperandio</span></div>
     <nav class="nav-links">
       <a href="#trabajos">Trabajos</a>
       <a href="#testimonios">Testimonios</a>
@@ -1273,7 +1276,7 @@
       <a href="#proceso">Proceso</a>
       <a href="#instagram">Instagram</a>
     </nav>
-    <a class="nav-cta" id="navCta" href="mailto:tu@email.com">Escríbeme <span>↗</span></a>
+    <a class="nav-cta" data-contacto href="#contacto">Escríbeme <span>↗</span></a>
     <button class="nav-menu-btn" id="navMenuBtn" aria-label="Abrir menú" aria-expanded="false"><span></span></button>
     <nav class="mobile-nav" id="mobileNav">
       <a href="#trabajos">Trabajos</a>
@@ -1295,7 +1298,7 @@
       <p class="subhead" id="heroSubhead">Motion design y edición de video para convertir ideas en piezas que se sienten, se entienden y se quedan en la cabeza.</p>
       <div class="hero-actions">
         <a class="hero-btn hero-btn-dark" href="#trabajos">Ver trabajos <span>↘</span></a>
-        <a class="hero-btn hero-btn-light" href="mailto:tu@email.com">Hablemos <span>↗</span></a>
+        <a class="hero-btn hero-btn-light" data-contacto href="#contacto">Hablemos <span>↗</span></a>
       </div>
       <div class="hero-tags">
         <span>EDIT · MOTION · STORY</span>
@@ -1333,9 +1336,11 @@
           <span class="section-kicker">02 / PORTFOLIO</span>
           <h2>El trabajo habla por mí.</h2>
         </div>
-        <p>Una selección de piezas. Reproduce automáticamente y activa el sonido al pasar el cursor.</p>
+        <p>Anuncios, reels y motion graphics. Toca cualquiera para verlo completo y con sonido.</p>
       </div>
+      <div class="filtros" id="filtros" role="group" aria-label="Filtrar trabajos"></div>
       <div class="work-grid" id="workGrid"></div>
+      <button class="ver-mas" id="verMas" type="button">Ver más trabajos</button>
     </div>
   </section>
 
@@ -1357,11 +1362,7 @@
       <!-- Visual central: la composición original del hero -->
       <div class="testimonial-center">
         <div class="hero-card" id="testimonialHeroCard">
-          <video id="testimonialHeroVideo" muted loop autoplay playsinline></video>
-          <div class="hero-fallback" id="testimonialHeroFallback">
-            <strong>Tu video acá</strong>
-            <span>Pon tu clip en CONFIG.heroVideo.</span>
-          </div>
+          <video src="videos/escritorio.mp4" muted loop autoplay playsinline aria-hidden="true"></video>
         </div>
       </div>
 
@@ -1369,7 +1370,7 @@
       <article class="floating-testimonial floating-testimonial-a">
         <div class="floating-testimonial-top">
           <div class="floating-person">
-            <img src="dealoracle.jpg" alt="Deal Oracle">
+            <img src="logos/dealoracle.jpg" alt="">
             <div>
               <strong>Deal Oracle</strong>
               <span>@imsohesh · United States</span>
@@ -1394,16 +1395,6 @@
         <blockquote>“Todo genial! Un gran profesional, y encantado de trabajar con él. Si necesito de nuevo sus servicios, le volveré a contactar sin duda!”</blockquote>
       </article>
 
-      <!-- Tarjetas preparadas para futuros testimonios reales -->
-      <article class="floating-testimonial floating-testimonial-c testimonial-placeholder">
-        <span class="placeholder-label">PRÓXIMO TESTIMONIO</span>
-        <blockquote>“Aquí irá otra experiencia real de un cliente.”</blockquote>
-      </article>
-
-      <article class="floating-testimonial floating-testimonial-d testimonial-placeholder">
-        <span class="placeholder-label">PRÓXIMO TESTIMONIO</span>
-        <blockquote>“Más opiniones reales aparecerán aquí.”</blockquote>
-      </article>
     </div>
   </section>
 
@@ -1460,7 +1451,7 @@
   </section>
 
   <!-- ============ CONTACTO ============ -->
-  <section class="contact-section">
+  <section class="contact-section" id="contacto">
     <div class="container">
       <div class="contact-card">
         <div class="contact-orbit">LET'S MAKE IT MOVE</div>
@@ -1469,93 +1460,8 @@
           <h2>¿Tienes una idea?<br><em>Hagámosla mover.</em></h2>
           <p>Cuéntame qué tienes en mente. Si hay una buena historia, encontramos la forma de contarla.</p>
         </div>
-        <a class="contact-btn" href="mailto:tu@email.com">Empezar una conversación <span>↗</span></a>
+        <a class="contact-btn" data-contacto href="#contacto">Empezar una conversación <span>↗</span></a>
       </div>
-    </div>
-  </section>
-
-  <!-- ============ PRESUPUESTO (link privado, no está en el menú) ============ -->
-  <!-- Se ve solo entrando con .../index.html#presupuesto -->
-  <section id="presupuesto" class="budget-section">
-    <div class="container budget-wrap">
-
-      <div class="client-badge">
-        <img src="rda-logo.png" alt="RDA Digital">
-        <div>
-          <div class="cb-name">Propuesta para RDA Digital</div>
-          <div class="cb-role">Asesoría · Impresión · RCV · Certificados · @somosrda</div>
-        </div>
-      </div>
-      <span class="section-kicker">Propuesta</span>
-      <h2 class="budget-title">Video para redes sociales,<br>hecho para retener.</h2>
-      <p class="budget-lead">Contenido pensado para mostrar todos los servicios de RDA — asesoría, impresión, RCV y certificados — de forma clara y constante en redes. Elige el nivel de involucramiento que necesitas.</p>
-
-      <div class="plans">
-        <div class="plan">
-          <div class="plan-name">Opción 1 · Edición</div>
-          <div class="plan-desc">Tú grabas (o me envías el material), yo edito.</div>
-          <div class="plan-price">$100 <em>/ mes</em></div>
-          <ul class="feat-list">
-            <li class="feat">8 videos editados por mes</li>
-            <li class="feat">Contenido enviado por el cliente</li>
-            <li class="feat">Dividido en la manera que prefieras</li>
-          </ul>
-          <a class="plan-cta" href="mailto:joseggutierrez13@email.com">Elegir Opción 1</a>
-        </div>
-
-        <div class="plan featured">
-          <span class="badge">Con grabación</span>
-          <div class="plan-name">Opción 2 · Grabación + Edición</div>
-          <div class="plan-desc">Voy con el equipo, grabo y edito todo el mes.</div>
-          <div class="plan-price">$200 <em>/ mes</em></div>
-          <ul class="feat-list">
-            <li class="feat">10 videos al mes (grabación + edición)</li>
-            <li class="feat">Dividido en la manera que prefieras</li>
-            <li class="feat">Idealmente 2 de los 10 pensados como pauta publicitaria</li>
-          </ul>
-          <a class="plan-cta" href="mailto:joseggutierrez13@email.com">Elegir Opción 2</a>
-        </div>
-
-        <div class="plan dark">
-          <span class="badge">Todo incluido</span>
-          <div class="plan-name">Plan Completo</div>
-          <div class="plan-desc">Todo lo de la Opción 2, más el manejo de tus redes.</div>
-          <div class="plan-price">$260 <em>/ mes</em></div>
-          <ul class="feat-list">
-            <li class="feat">Grabación + edición de 10 videos al mes</li>
-            <li class="feat">2 videos pensados como pauta publicitaria</li>
-            <li class="feat">Gestión completa de redes sociales</li>
-            <li class="feat">Publicación y seguimiento incluidos</li>
-          </ul>
-          <a class="plan-cta" href="mailto:joseggutierrez13@email.com">Elegir Plan Completo</a>
-        </div>
-      </div>
-
-      <div class="budget-note">
-        <strong>Tasa y forma de pago:</strong> todos los precios se manejan a tasa BCV del día del pago. Se abona 50% de adelanto para iniciar y 50% contra la entrega final del proyecto — o, si lo prefieres, armamos juntos un plan de pago.
-        <br><br>
-        <strong>Video suelto</strong> (fuera de cualquier plan): desde $15, según la complejidad.
-        <br><br>
-        <strong>Desglose Opción 2 / Plan Completo:</strong> $10 por video corresponde al servicio de grabación.
-      </div>
-
-      <h3 class="budget-subtitle">Ejemplos de lo que se puede lograr</h3>
-      <p class="budget-lead-sm">Una muestra del máximo nivel de edición dentro de estos planes.</p>
-      <div class="examples-grid">
-        <div class="example-card">
-          <video controls playsinline preload="metadata" poster="viaje.jpg" src="viaje.mp4"></video>
-          <div class="ex-label">Efecto VFX / transición</div>
-        </div>
-        <div class="example-card">
-          <video controls playsinline preload="metadata" poster="prueba-ruben.jpg" src="prueba-ruben.mp4"></video>
-          <div class="ex-label">Podcast con motion graphics</div>
-        </div>
-        <div class="example-card">
-          <video controls playsinline preload="metadata" poster="instagram-herramienta.jpg" src="instagram-herramienta.mp4"></video>
-          <div class="ex-label">Hook tipográfico</div>
-        </div>
-      </div>
-
     </div>
   </section>
 
@@ -1569,9 +1475,8 @@
         <p>Cuéntame de qué se trata y armamos algo juntos.</p>
       </div>
       <div class="footer-links">
-        <a href="mailto:tu@email.com">Email</a>
+        <a data-correo href="#contacto">Email</a>
         <a href="https://instagram.com/joseesperandioo" target="_blank" rel="noopener">Instagram</a>
-        <a href="#" target="_blank">Behance</a>
       </div>
     </div>
     <div class="footer-bottom">© <span id="year"></span> · portfolio hecho a mano</div>
@@ -1579,7 +1484,7 @@
 </footer>
 
 <!-- Lightbox: click en cualquier video de la galería lo abre en grande con sonido -->
-<div class="lightbox" id="lightbox">
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Video">
   <div class="lightbox-box">
     <button class="lightbox-close" id="lightboxClose" aria-label="Cerrar">✕</button>
     <video id="lightboxVideo" controls playsinline></video>
@@ -1590,108 +1495,29 @@
   </div>
 </div>
 
+<script src="config.js"></script>
 <script>
-/* ============================================================
-   CONFIG — EDITA ACÁ TODO TU CONTENIDO REAL
-   ============================================================ */
-const CONFIG = {
-  name: "Jose Esperandio",
-  email: "joseggutierrez13@email.com",
-
-  // Video principal del hero: tu clip en loop (tú escribiendo/editando, objetos, etc.)
-  heroVideo: "video.mp4",
-
-  // Clientes con los que trabajaste
-  clients: [
-    { name: "Ale Parker", role: "Creadora de contenido", initials: "AP", ig: "aleparkerr", logo: "ale.jpg" },
-    { name: "Chef Rafa", role: "Chef / Creador", initials: "CR", ig: "thechefrafa", logo: "chef.jpg" },
-    { name: "Mundo Amazon", role: "Ecommerce", initials: "MA", ig: "mundoamazon", logo: "ma.jpg" },
-    { name: "Cory Ávila", role: "Creadora", initials: "CA", ig: "soycoryavila", logo: "cory.jpg" },
-    { name: "Liss Factory", role: "Marca", initials: "LF", ig: "liss_factoryoficiall", logo: "liss.jpg" },
-    { name: "Alejo Digital", role: "Marketing", initials: "AD", ig: "alejodigital21", logo: "alejo.jpg" },
-    { name: "Sake Sushi", role: "Restaurante", initials: "SS", ig: "sakesushivcp", logo: "sakesushi.jpg" },
-    { name: "QuickBooks Profe", role: "Finanzas", initials: "QP", ig: "quickbooksprofe_", logo: "quickbooks.jpg" },
-    { name: "Deal Oracle", role: "Ecommerce", initials: "DO", ig: "dealoracle", logo: "dealoracle.jpg" },
-    { name: "Solera", role: "Cervecería", initials: "SO", ig: "solera", logo: "solera.svg" },
-    { name: "Farmatodo", role: "Farmacias", initials: "FT", ig: "farmatodo", logo: "farmatodo.svg" }
-  ],
-
-  // Perfiles de Instagram para la sección de personas
-  instagram: [
-    "@aleparkerr",
-    "@thechefrafa",
-    "@mundoamazon",
-    "@soycoryavila",
-    "@liss_factoryoficiall",
-    "@alejodigital21",
-    "@sakesushivcp",
-    "@quickbooksprofe_",
-    "@dealoracle",
-    "@solera",
-    "@farmatodo",
-    "@joseesperandioo"
-  ],
-
-  // Programas que usas — color = color del badge
-  tools: [
-    { label: "Pr", sub: "Premiere Pro",  color: "#00005B" },
-    { label: "Ae", sub: "After Effects", color: "#00005B" },
-    { label: "Ai", sub: "Illustrator",   color: "#FF7C00" },
-    { label: "Ps", sub: "Photoshop",     color: "#001E36" },
-    { label: "Dr", sub: "DaVinci Resolve", color: "#1A1A1A" },
-    { label: "Fg", sub: "Figma",         color: "#0ACF83" },
-    { label: "Lr", sub: "Lightroom",     color: "#0060A8" },
-    { label: "Au", sub: "Audition",      color: "#00005B" }
-  ],
-
-  // Grid de videos de trabajos — pon tu src real en cada uno
-  works: [
-    { title: "Local Vista", client: "Sake Sushi", src: "sake-sushi.mp4" },
-    { title: "Video 19", client: "Mundo Amazon", src: "mundo-amazon.mp4" },
-    { title: "Nueva herramienta de Instagram", client: "Alejo Digital", src: "instagram-herramienta.mp4" },
-    { title: "Imaginando un viaje", client: "Ale Parker", src: "viaje.mp4" },
-    { title: "Video de prueba", client: "Proyecto personal", src: "prueba-ruben.mp4" }
-  ]
-};
-
 /* ============================================================
    RENDER
    ============================================================ */
 document.getElementById("year").textContent = new Date().getFullYear();
 document.getElementById("brandName").textContent = CONFIG.name;
 document.getElementById("monoLetter").textContent = CONFIG.name.trim().charAt(0).toUpperCase() || "T";
-document.getElementById("navCta").href = "mailto:" + CONFIG.email;
-
-// Main visual video (now located in the testimonials floating composition)
-const heroVideo = document.getElementById("testimonialHeroVideo");
-const heroFallback = document.getElementById("testimonialHeroFallback");
-if(heroVideo && CONFIG.heroVideo){
-  heroVideo.src = CONFIG.heroVideo;
-  heroVideo.setAttribute("aria-label", "Video principal del portfolio");
-  heroVideo.style.display = "block";
-  heroVideo.muted = true;
-  heroVideo.autoplay = true;
-  heroVideo.loop = true;
-  heroVideo.playsInline = true;
-  heroVideo.play().catch(()=>{});
-  if(heroFallback) heroFallback.style.display = "none";
-} else if(heroVideo) {
-  heroVideo.style.display = "none";
-}
 
 // clients marquee (duplicated for seamless loop)
 function renderClients(){
-  const track = document.getElementById("clientTrack");
-  const list = [...CONFIG.clients, ...CONFIG.clients];
-  track.innerHTML = list.map(c => `
-    <a class="client-card" href="https://instagram.com/${c.ig}" target="_blank" rel="noopener">
-      <div class="logo">
-        <img src="${c.logo}" alt="${c.name}" loading="lazy">
-      </div>
-      <div class="name">${c.name}</div>
-      <div class="role">@${c.ig} · ${c.role}</div>
-    </a>
-  `).join("");
+  const card = (c, copia) => {
+    const logo = c.logo
+      ? `<div class="logo"><img src="logos/${c.logo}" alt="" width="56" height="56"></div>`
+      : `<div class="logo sin-logo">${c.initials}</div>`;
+    const datos = `${logo}<div class="name">${c.name}</div><div class="role">${c.ig ? "@" + c.ig + " · " : ""}${c.role}</div>`;
+    const extra = copia ? ' aria-hidden="true" tabindex="-1"' : "";
+    return c.ig
+      ? `<a class="client-card" href="https://instagram.com/${c.ig}" target="_blank" rel="noopener"${extra}>${datos}</a>`
+      : `<div class="client-card"${copia ? ' aria-hidden="true"' : ""}>${datos}</div>`;
+  };
+  document.getElementById("clientTrack").innerHTML =
+    CONFIG.clients.map(c => card(c, false)).join("") + CONFIG.clients.map(c => card(c, true)).join("");
 }
 
 // instagram marquee (duplicated for seamless loop)
@@ -1706,13 +1532,46 @@ function renderInstagram(){
 }
 
 
-// work grid (video reel)
+// Trabajos: solo se descargan las vistas previas que están en pantalla.
+const POR_TANDA = 12;
+const PRIMERA_TANDA = 13;   // la pieza grande ocupa el lugar de cuatro
+let filtro = "todos";
+let visibles = PRIMERA_TANDA;
+const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const enPantalla = new IntersectionObserver(entradas => {
+  entradas.forEach(({ target: v, isIntersecting }) => {
+    if (isIntersecting) {
+      if (!v.src) v.src = v.dataset.src;
+      v.play().catch(() => {});
+    } else {
+      v.pause();
+    }
+  });
+}, { rootMargin: "120px" });
+
+function renderFiltros(){
+  const caja = document.getElementById("filtros");
+  const opciones = [{ id: "todos", label: "Todos" }, ...CONFIG.categorias];
+  caja.innerHTML = opciones.map(o =>
+    `<button type="button" data-cat="${o.id}" aria-pressed="${o.id === filtro}">${o.label}</button>`).join("");
+  caja.addEventListener("click", e => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    filtro = b.dataset.cat;
+    visibles = PRIMERA_TANDA;
+    caja.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    renderWorks();
+  });
+}
+
 function renderWorks(){
   const grid = document.getElementById("workGrid");
-
-  grid.innerHTML = CONFIG.works.map((w, i) => `
-    <div class="work-card" data-idx="${i}">
-      <video muted autoplay loop playsinline preload="auto" src="${w.src}"></video>
+  const lista = CONFIG.works.filter(w => filtro === "todos" || w.cat === filtro);
+  enPantalla.disconnect();
+  grid.innerHTML = lista.slice(0, visibles).map(w => `
+    <button type="button" class="work-card" data-id="${w.id}" aria-label="Ver ${w.title}, ${w.client}">
+      <video muted loop playsinline preload="none" poster="videos/${w.id}.jpg" data-src="videos/${w.id}-previa.mp4"></video>
       <div class="work-meta">
         <div>
           <div class="t">${w.title}</div>
@@ -1722,34 +1581,22 @@ function renderWorks(){
           <svg width="14" height="14" viewBox="0 0 24 24" fill="#101012"><path d="M8 5v14l11-7z"/></svg>
         </div>
       </div>
-    </div>
+    </button>
   `).join("");
-
-  grid.querySelectorAll(".work-card").forEach(card => {
-    const v = card.querySelector("video");
-    if(!v) return;
-
-    v.muted = true;
-    v.play().catch(()=>{});
-
-    card.addEventListener("mouseenter", () => {
-      v.muted = false;
-      v.play().catch(() => {
-        v.muted = true;
-        v.play().catch(()=>{});
-      });
-    });
-
-    card.addEventListener("mouseleave", () => {
-      v.muted = true;
-      v.play().catch(()=>{});
-    });
-
-    card.addEventListener("click", () => {
-      openLightbox(w);
-    });
-  });
+  if (!quieto) grid.querySelectorAll("video").forEach(v => { v.muted = true; enPantalla.observe(v); });
+  document.getElementById("verMas").hidden = lista.length <= visibles;
 }
+
+document.getElementById("workGrid").addEventListener("click", e => {
+  const card = e.target.closest(".work-card");
+  if (card) openLightbox(CONFIG.works.find(w => w.id === card.dataset.id));
+});
+document.getElementById("verMas").addEventListener("click", () => {
+  const antes = visibles;
+  visibles += POR_TANDA;
+  renderWorks();
+  document.querySelectorAll(".work-card")[antes]?.focus({ preventScroll: true });
+});
 
 // Lightbox: abre el video del work-card en grande, con controles y sonido.
 const lightboxEl = document.getElementById("lightbox");
@@ -1757,13 +1604,20 @@ const lightboxVideo = document.getElementById("lightboxVideo");
 const lightboxTitle = document.getElementById("lightboxTitle");
 const lightboxClient = document.getElementById("lightboxClient");
 
+let volverA = null;
+lightboxVideo.addEventListener("loadedmetadata", () => {
+  lightboxVideo.parentElement.classList.toggle("horizontal", lightboxVideo.videoWidth > lightboxVideo.videoHeight);
+});
+
 function openLightbox(work){
-  lightboxVideo.src = work.src;
+  volverA = document.activeElement;
+  lightboxVideo.src = "videos/" + work.id + ".mp4";
+  lightboxVideo.poster = "videos/" + work.id + ".jpg";
   lightboxVideo.muted = false;
   lightboxTitle.textContent = work.title;
   lightboxClient.textContent = work.client;
   lightboxEl.classList.add("is-open");
-  lightboxVideo.currentTime = 0;
+  document.getElementById("lightboxClose").focus();
   lightboxVideo.play().catch(()=>{});
 }
 
@@ -1772,14 +1626,16 @@ function closeLightbox(){
   lightboxVideo.pause();
   lightboxVideo.removeAttribute("src");
   lightboxVideo.load();
+  if (volverA) volverA.focus({ preventScroll: true });
 }
 
 document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
 lightboxEl.addEventListener("click", (e) => { if(e.target === lightboxEl) closeLightbox(); });
-document.addEventListener("keydown", (e) => { if(e.key === "Escape") closeLightbox(); });
+document.addEventListener("keydown", (e) => { if(e.key === "Escape" && lightboxEl.classList.contains("is-open")) closeLightbox(); });
 
 renderClients();
 renderInstagram();
+renderFiltros();
 renderWorks();
 
 // Scroll reveal: subtle, fast and disabled when reduced motion is requested.
